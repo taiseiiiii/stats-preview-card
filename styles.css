@@ -1,0 +1,243 @@
+/* ===================================
+   CSS Custom Properties (Variables)
+   =================================== */
+:root {
+  /* Colors - Primary */
+  --color-bg-main: hsl(233, 47%, 7%);
+  --color-bg-card: hsl(244, 38%, 16%);
+  --color-accent: hsl(277, 64%, 61%);
+
+  /* Colors - Neutral */
+  --color-white: hsl(0, 0%, 100%);
+  --color-text-paragraph: hsla(0, 0%, 100%, 0.75);
+  --color-text-stat-label: hsla(0, 0%, 100%, 0.6);
+
+  /* Typography */
+  --font-primary: "Inter", sans-serif;
+  --font-secondary: "Lexend Deca", sans-serif;
+  --font-size-base: 15px;
+
+  /* Spacing */
+  --spacing-xs: 0.5rem;
+  --spacing-sm: 1rem;
+  --spacing-md: 1.5rem;
+  --spacing-lg: 2rem;
+  --spacing-xl: 3rem;
+  --spacing-2xl: 4rem;
+
+  /* Border Radius */
+  --radius-card: 8px;
+}
+
+/* ===================================
+   Reset & Base Styles
+   =================================== */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  font-size: var(--font-size-base);
+}
+
+body {
+  font-family: var(--font-primary);
+  font-weight: 400;
+  line-height: 1.7;
+  background-color: var(--color-bg-main);
+  color: var(--color-white);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: var(--spacing-lg);
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+ul {
+  list-style: none;
+}
+
+/* ===================================
+   Main Container
+   =================================== */
+.main {
+  width: 100%;
+  max-width: 1110px;
+}
+
+/* ===================================
+   Card Component
+   =================================== */
+.card {
+  background-color: var(--color-bg-card);
+  border-radius: var(--radius-card);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column-reverse;
+}
+
+@media (min-width: 768px) {
+  .card {
+    flex-direction: row;
+  }
+}
+
+/* Card Content */
+.card__content {
+  padding: var(--spacing-lg) var(--spacing-lg) var(--spacing-2xl);
+  text-align: center;
+}
+
+@media (min-width: 768px) {
+  .card__content {
+    flex: 1;
+    padding: var(--spacing-2xl) 6rem var(--spacing-2xl) var(--spacing-2xl);
+    text-align: left;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+}
+
+/* Card Title */
+.card__title {
+  font-size: 1.7rem;
+  font-weight: 700;
+  line-height: 1.25;
+  margin-bottom: var(--spacing-md);
+}
+
+@media (min-width: 768px) {
+  .card__title {
+    font-size: 2.4rem;
+    margin-bottom: var(--spacing-md);
+  }
+}
+
+.card__title--accent {
+  color: var(--color-accent);
+}
+
+/* Card Description */
+.card__description {
+  color: var(--color-text-paragraph);
+  margin-bottom: var(--spacing-xl);
+  max-width: 400px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+@media (min-width: 768px) {
+  .card__description {
+    margin-left: 0;
+    margin-right: 0;
+    margin-bottom: var(--spacing-2xl);
+  }
+}
+
+/* Card Image */
+.card__image {
+  position: relative;
+  min-height: 240px;
+}
+
+@media (min-width: 768px) {
+  .card__image {
+    flex: 1;
+    min-height: 100%;
+  }
+}
+
+.card__image::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: var(--color-accent);
+  mix-blend-mode: multiply;
+  opacity: 0.75;
+}
+
+.card__image picture {
+  height: 100%;
+}
+
+.card__image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* ===================================
+   Stats Component
+   =================================== */
+.stats {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-md);
+}
+
+@media (min-width: 768px) {
+  .stats {
+    flex-direction: row;
+    gap: var(--spacing-2xl);
+  }
+}
+
+.stats__item {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.stats__number {
+  font-size: 1.5rem;
+  font-weight: 700;
+}
+
+@media (min-width: 768px) {
+  .stats__number {
+    font-size: 1.6rem;
+  }
+}
+
+.stats__label {
+  font-family: var(--font-secondary);
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: var(--color-text-stat-label);
+}
+
+/* ===================================
+   Attribution
+   =================================== */
+.attribution {
+  font-size: 11px;
+  text-align: center;
+  margin-top: var(--spacing-lg);
+  color: var(--color-text-paragraph);
+}
+
+.attribution a {
+  color: var(--color-accent);
+  text-decoration: none;
+  transition: opacity 0.2s ease;
+}
+
+.attribution a:hover {
+  opacity: 0.8;
+}
